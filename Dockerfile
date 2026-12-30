@@ -1,8 +1,11 @@
 FROM linyuchen/llbot:latest
 
-RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 \
- && rm -rf /var/lib/apt/lists/*
+COPY --from=python:3.12-slim /usr/local/bin/python3.12 /usr/local/bin/python3.12
+COPY --from=python:3.12-slim /usr/local/lib/python3.12 /usr/local/lib/python3.12
+COPY --from=python:3.12-slim /usr/local/lib/libpython3.12.so.1.0 /usr/local/lib/libpython3.12.so.1.0
+RUN ln -sf /usr/local/bin/python3.12 /usr/local/bin/python3 \
+ && ldconfig \
+ && python3 --version
 
 COPY bridge.py persona.txt /opt/lili-bridge/
 COPY entrypoint.sh /opt/lili-entrypoint.sh
