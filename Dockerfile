@@ -1,11 +1,6 @@
 FROM linyuchen/llbot:latest
 
-COPY --from=python:3.12-slim /usr/local/bin/python3.12 /usr/local/bin/python3.12
-COPY --from=python:3.12-slim /usr/local/lib/python3.12 /usr/local/lib/python3.12
-COPY --from=python:3.12-slim /usr/local/lib/libpython3.12.so.1.0 /usr/local/lib/libpython3.12.so.1.0
-RUN ln -sf /usr/local/bin/python3.12 /usr/local/bin/python3 \
- && LD_LIBRARY_PATH=/usr/local/lib python3 --version
-ENV LD_LIBRARY_PATH=/usr/local/lib
+RUN apk add --no-cache python3 && python3 --version
 
 COPY bridge.py persona.txt /opt/lili-bridge/
 COPY entrypoint.sh /opt/lili-entrypoint.sh
